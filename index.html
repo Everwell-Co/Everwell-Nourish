@@ -752,6 +752,50 @@ document.getElementById("proteinTarget").value = profile.proteinTarget || "";
 document.getElementById("carbsTarget").value = profile.carbsTarget || "";
 document.getElementById("fatTarget").value = profile.fatTarget || "";
 render();
+  // EVERWELL SMART PLAN PROFILE
+
+const smartProfileFields = [
+"groceryBudget",
+"householdSize",
+"dietPreference",
+"foodPreferences",
+"foodsToAvoid"
+];
+
+function loadSmartProfile() {
+const saved = JSON.parse(
+localStorage.getItem("everwellSmartProfile") || "{}"
+);
+
+smartProfileFields.forEach(id => {
+const field = document.getElementById(id);
+if (field && saved[id] !== undefined) {
+field.value = saved[id];
+}
+});
+}
+
+document.getElementById("saveSmartProfile")?.addEventListener("click", () => {
+const profile = {};
+
+smartProfileFields.forEach(id => {
+const field = document.getElementById(id);
+if (field) profile[id] = field.value;
+});
+
+localStorage.setItem(
+"everwellSmartProfile",
+JSON.stringify(profile)
+);
+
+const message = document.getElementById("profileMessage");
+if (message) {
+message.textContent = "Your Smart Plan profile has been saved!";
+}
+});
+
+loadSmartProfile();
+  
 </script>
 </body>
 </html>

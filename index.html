@@ -188,21 +188,26 @@ render();
 }
 
 function addMeal() {
-const name = document.getElementById("food").value.trim();
-const calories = Number(document.getElementById("foodCalories").value);
-const protein = Number(document.getElementById("foodProtein").value);
+const name = document.getElementById("foodName").value.trim();
+const caloriesField = document.getElementById("foodcalories");
+const proteinField = document.getElementById("foodprotein");
 
-if(!name || calories < 0 || protein < 0 ||
-document.getElementById("foodCalories").value === "" ||
-document.getElementById("foodProtein").value === "") {
+const calories = Number(caloriesField.value);
+const protein = Number(proteinField.value);
+
+if (
+!name ||
+caloriesField.value === "" ||
+proteinField.value === "" ||
+calories < 0 ||
+protein < 0
+) {
 alert("Please enter a food name, calories and protein.");
 return;
 }
 
-data.meals.push({name,calories,protein});
-document.getElementById("food").value = food.description;
-document.getElementById("foodCalories").value = getNutrient("Energy");
-document.getElementById("foodProtein").value = getNutrient("Protein");
+data.meals.push({ name, calories, protein });
+
 save();
 }
 

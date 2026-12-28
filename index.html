@@ -251,6 +251,67 @@ list.appendChild(item);
 }
 
 render();
+  async function searchFood() {
+const query = document.getElementById("foodSearch").value.trim();
+const results = document.getElementById("foodResults");
+
+if (!query) {
+results.textContent = "Please enter a food name.";
+return;
+}
+
+results.textContent = "Searching foods...";
+
+try {
+const response = await fetch("/api/food-search", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ query })
+});
+
+const data = await response.json();
+
+if (!response.ok) throw new Error("Search unavailable.");
+
+results.replaceChildren();
+
+if (!data.foods || data.foods.length === 0) {
+results.textContent = "No foods found. Try another search.";
+return;
+}
+
+data.foods.forEach(food => {
+const item = document.createElement("div");
+const name = document.createElement("p");
+const details = document.createElement("p");
+
+const nutrients = food.foodNutrients || [];
+
+function getNutrient(name) {
+const nutrient = nutrients.find(n =>
+n.nutrientName?.toLowerCase() === name.toLowerCase()
+);
+return nutrient ? Math.round(nutrient.value * 10) / 10 : 0;
+}
+
+name.textContent = food.description;
+details.textContent =
+`Calories: ${getNutrient("Energy")} kcal | ` +
+`Protein: ${getNutrient("Protein")} g | ` +
+`Carbs: ${getNutrient("Carbohydrate, by difference")} g | ` +
+`Fat: ${getNutrient("Total lipid (fat)")} g`;
+
+item.append(name, details);
+item.style.padding = "10px";
+item.style.borderBottom = "1px solid #ddd";
+results.appendChild(item);
+});
+
+} catch (error) {
+results.textContent = "Food search failed. Please try again.";
+}
+}
+
 </script>
 </body>
 </html>

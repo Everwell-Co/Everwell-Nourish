@@ -301,8 +301,16 @@ details.textContent =
 `Carbs: ${getNutrient("Carbohydrate, by difference")} g | ` +
 `Fat: ${getNutrient("Total lipid (fat)")} g`;
 
-item.append(name, details);
-item.style.padding = "10px";
+const selectButton = document.createElement("button");
+selectButton.textContent = "Select this food";
+
+selectButton.onclick = () => {
+document.getElementById("foodName").value = food.description;
+document.getElementById("calories").value = getNutrient("Energy");
+document.getElementById("protein").value = getNutrient("Protein");
+};
+
+item.append(name, details, selectButton);item.style.padding = "10px";
 item.style.borderBottom = "1px solid #ddd";
 results.appendChild(item);
 });

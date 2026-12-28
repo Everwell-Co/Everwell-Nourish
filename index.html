@@ -795,7 +795,239 @@ message.textContent = "Your Smart Plan profile has been saved!";
 });
 
 loadSmartProfile();
+
+<style>
+  #smartMeals {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 22px;
+    border-radius: 16px;
+    background: #f8f7f4;
+    color: #292929;
+    font-family: Arial, sans-serif;
+  }
+  #smartMeals h2, #smartMeals h3 { margin-top: 0; }
+  #smartMeals .meal-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  #smartMeals label { display: block; margin: 9px 0; }
+  #smartMeals input[type="number"] {
+    width: 85px;
+    padding: 8px;
+    margin: 5px;
+  }
+  #smartMeals button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #536b59;
+    color: white;
+    margin: 8px 5px 8px 0;
+  }
+  #smartMeals .result {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 18px;
+  }
+  #smartMeals li { margin: 7px 0; }
+</style>
+
+<section id="smartMeals">
+  <h2>Smart Meals</h2>
+  <p>Choose meals, adjust servings, and build a combined grocery list.</p>
+
+  <label>
+    Number of servings:
+    <input id="smartMealServings" type="number" min="1" max="30" value="3">
+  </label>
+
+  <div id="smartMealChoices"></div>
+
+  <button type="button" id="buildSmartMeals">Build my meal plan</button>
+
+  <div class="result" id="smartMealResults" aria-live="polite">
+    Select meals above to get started.
+  </div>
+</section>
+
+<script>
+(function () {
+  const meals = [
+    {
+      id: "chicken-bowls",
+      name: "Chicken, Rice & Vegetable Bowls",
+      servings: 4,
+      cost: 10.00,
+      nutrition: { calories: 430, protein: 35, carbs: 48, fat: 10 },
+      ingredients: [
+        ["Chicken breast", 1, "lb"],
+        ["Rice", 1, "cup"],
+        ["Broccoli", 2, "cups"],
+        ["Carrots", 1, "cup"],
+        ["Olive oil", 1, "tbsp"]
+      ]
+    },
+    {
+      id: "turkey-chili",
+      name: "Hearty Bean & Turkey Chili",
+      servings: 4,
+      cost: 11.00,
+      nutrition: { calories: 390, protein: 30, carbs: 42, fat: 11 },
+      ingredients: [
+        ["Ground turkey", 1, "lb"],
+        ["Kidney beans", 1, "can"],
+        ["Black beans", 1, "can"],
+        ["Tomato sauce", 1, "can"],
+        ["Onion", 1, "whole"]
+      ]
+    },
+    {
+      id: "lentil-pasta",
+      name: "Lentil Tomato Pasta",
+      servings: 4,
+      cost: 7.50,
+      nutrition: { calories: 440, protein: 20, carbs: 70, fat: 8 },
+      ingredients: [
+        ["Pasta", 12, "oz"],
+        ["Dry lentils", 1, "cup"],
+        ["Tomato sauce", 2, "cups"],
+        ["Onion", 1, "whole"],
+        ["Garlic", 2, "cloves"]
+      ]
+    },
+    {
+      id: "egg-fried-rice",
+      name: "Egg & Vegetable Fried Rice",
+      servings: 4,
+      cost: 6.50,
+      nutrition: { calories: 370, protein: 15, carbs: 48, fat: 12 },
+      ingredients: [
+        ["Eggs", 4, "whole"],
+        ["Rice", 2, "cups"],
+        ["Frozen mixed vegetables", 2, "cups"],
+        ["Soy sauce", 2, "tbsp"],
+        ["Cooking oil", 1, "tbsp"]
+      ]
+    }
+  ];
+
+  const choices = document.getElementById("smartMealChoices");
+  const results = document.getElementById("smartMealResults");
+  const servingsInput = document.getElementById("smartMealServings");
+
+  // Use the saved household size when available.
+  try {
+    const savedProfile = JSON.parse(
+      localStorage.getItem("everwellSmartProfile") || "{}"
+    );
+    const householdSize = Number(savedProfile.householdSize);
+    if (householdSize > 0) servingsInput.value = householdSize;
+  } catch (error) {
+    console.warn("Could not load saved household size.", error);
+  }
+
+  meals.forEach(meal => {
+    const label = document.createElement("label");
+    label.innerHTML =
+      '<input type="checkbox" value="' + meal.id + '">' +
+      " <strong>" + meal.name + "</strong>" +
+      " — estimated $" + meal.cost.toFixed(2) +
+      " for " + meal.servings + " servings";
+    choices.appendChild(label);
+  });
+
+  function formatAmount(amount) {
+    return Number(amount.toFixed(2)).toString();
+  }
+
+  document.getElementById("buildSmartMeals").addEventListener("click", function () {
+    const selectedIds = Array.from(
+      choices.querySelectorAll('input[type="checkbox"]:checked')
+    ).map(input => input.value);
+
+    const requestedServings = Math.max(
+      1,
+      Math.min(30, Number(servingsInput.value) || 1)
+    );
+
+    servingsInput.value = requestedServings;
+
+    if (!selectedIds.length) {
+      results.textContent = "Please select at least one meal.";
+      return;
+    }
+
+    const selectedMeals = meals.filter(meal =>
+      selectedIds.includes(meal.id)
+    );
+
+    const groceryItems = {};
+    let totalCost = 0;
+    let totals = { calories: 0, protein: 0, carbs: 0, fat: 0 };
+    let output = "<h3>Your selected meals</h3>";
+
+    selectedMeals.forEach(meal => {
+      const multiplier = requestedServings / meal.servings;
+      const mealCost = meal.cost * multiplier;
+      totalCost += mealCost;
+
+      output += "<h3>" + meal.name + "</h3>";
+      output += "<p>Estimated cost: $" + mealCost.toFixed(2) + "</p>";
+      output += "<p>Estimated nutrition per serving: " +
+        meal.nutrition.calories + " calories, " +
+        meal.nutrition.protein + "g protein, " +
+        meal.nutrition.carbs + "g carbohydrates, " +
+        meal.nutrition.fat + "g fat.</p>";
+
+      meal.nutrition && Object.keys(totals).forEach(key => {
+        totals[key] += meal.nutrition[key];
+      });
+
+      meal.ingredients.forEach(item => {
+        const name = item[0];
+        const amount = item[1] * multiplier;
+        const unit = item[2];
+        const key = name.toLowerCase() + "|" + unit;
+
+        if (!groceryItems[key]) {
+          groceryItems[key] = { name, amount: 0, unit };
+        }
+        groceryItems[key].amount += amount;
+      });
+    });
+
+    output += "<div class='result'><h3>Combined grocery list</h3><ul>";
+
+    Object.values(groceryItems).forEach(item => {
+      output += "<li>" + item.name + ": " +
+        formatAmount(item.amount) + " " + item.unit + "</li>";
+    });
+
+    output += "</ul></div>";
+    output += "<div class='result'><h3>Estimated meal budget</h3>";
+    output += "<p>Total for all selected meals: <strong>$" +
+      totalCost.toFixed(2) + "</strong></p>";
+    output += "<p>Average cost per serving: $" +
+      (totalCost / (requestedServings * selectedMeals.length)).toFixed(2) +
+      "</p></div>";
+
+    output += "<p><em>Nutrition and grocery costs are estimates. " +
+      "Actual values vary by ingredients, brands, portions, and stores. " +
+      "These meals are not yet filtered by every dietary preference " +
+      "in your Smart Plan Profile.</em></p>";
+
+    results.innerHTML = output;
+  });
+})();
+</script>
   
 </script>
+
 </body>
 </html>

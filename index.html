@@ -311,9 +311,10 @@ selectButton.textContent = "Select this food";
 
 selectButton.onclick = () => {
 document.getElementById("foodName").value = food.description;
-document.getElementById("calories").value = getNutrient("Energy");
-document.getElementById("protein").value = getNutrient("Protein");
+document.getElementById("foodcalories").value = getNutrient("Energy");
+document.getElementById("foodprotein").value = getNutrient("Protein");
 };
+
 
 item.append(name, details, selectButton);item.style.padding = "10px";
 item.style.borderBottom = "1px solid #ddd";

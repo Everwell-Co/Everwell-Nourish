@@ -836,27 +836,7 @@ loadSmartProfile();
     margin-top: 18px;
   }
   #smartMeals li { margin: 7px 0; }
-</style>
-
-<section id="smartMeals">
-  <h2>Smart Meals</h2>
-  <p>Choose meals, adjust servings, and build a combined grocery list.</p>
-
-  <label>
-    Number of servings:
-    <input id="smartMealServings" type="number" min="1" max="30" value="3">
-  </label>
-
-  <div id="smartMealChoices"></div>
-
-  <button type="button" id="buildSmartMeals">Build my meal plan</button>
-
-  <div class="result" id="smartMealResults" aria-live="polite">
-    Select meals above to get started.
-  </div>
-</section>
-
-<script>
+  
 (function () {
   const meals = [
     {

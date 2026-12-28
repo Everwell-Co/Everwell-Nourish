@@ -7,328 +7,719 @@
 <title>Nourish | Everwell</title>
 <style>
 :root {
---blue:#5C8497;
---rose:#D8B7C2;
---terracotta:#B66F50;
---cream:#FBF7F0;
---ink:#383B43;
---white:#FFFFFF;
+--blue:#5C8497; --rose:#D8B7C2; --terracotta:#B66F50;
+--sand:#F0D8C8; --cream:#FBF7F0; --ink:#383B43; --white:#fff;
+--muted:#777; --line:#eee5dc; --pale-blue:#E5EEF0;
 }
-* { box-sizing:border-box; }
-body {
-margin:0;
-background:var(--cream);
-color:var(--ink);
-font-family:Arial,sans-serif;
-}
-header {
-background:var(--white);
-padding:22px 20px;
-border-bottom:1px solid #eee5dc;
-}
-.brand {
-color:var(--blue);
-font-family:Georgia,serif;
-font-size:30px;
-letter-spacing:2px;
-}
-.tagline {
-color:var(--terracotta);
-font-family:Georgia,serif;
-font-style:italic;
-margin-top:5px;
-}
-main {
-max-width:650px;
-margin:auto;
-padding:20px;
-}
-h2 { font-family:Georgia,serif; font-weight:normal; }
-.card {
-background:white;
-padding:18px;
-border-radius:16px;
-margin:14px 0;
-box-shadow:0 2px 10px #383b430d;
-}
-.stats {
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-.stat {
-background:#F5E9E8;
-border-radius:13px;
-padding:15px;
-}
-.stat:nth-child(2) { background:#E5EEF0; }
-.stat:nth-child(3) { background:#F2E4D9; }
-.stat:nth-child(4) { background:#E9E7DC; }
-.stat strong {
-display:block;
-font-size:24px;
-margin-top:8px;
-}
-input,button {
-font:inherit;
-border-radius:10px;
-padding:12px;
-}
-input {
-border:1px solid #ddd;
-width:100%;
-margin:6px 0 12px;
-background:white;
-}
-button {
-border:0;
-background:var(--blue);
-color:white;
-cursor:pointer;
-}
-button:active { opacity:.8; }
-.actions {
-display:flex;
-gap:8px;
-flex-wrap:wrap;
-}
-.actions button { flex:1; }
-.meal {
-padding:12px 0;
-border-bottom:1px solid #eee;
-}
-.small {
-color:#777;
-font-size:13px;
-}
-footer {
-text-align:center;
-padding:25px;
-color:var(--blue);
-font-size:12px;
-letter-spacing:1px;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:white;cursor:pointer}
+button:active{opacity:.8}
+button.secondary{background:#e9eef0;color:var(--ink)}
+button.danger{background:#a85d55}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;background:#fff;color:var(--ink)}
+label{display:block;font-size:14px;font-weight:600;margin-top:7px}
+header{background:var(--white);padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}
+.menu-toggle{font-size:20px;padding:9px 13px;background:var(--pale-blue);color:var(--ink)}
+.brand{color:var(--blue);font-family:Georgia,serif;font-size:27px;letter-spacing:2px}
+.tagline{color:var(--terracotta);font-family:Georgia,serif;font-style:italic;margin-top:3px;font-size:14px}
+.app-title{margin:8px 0 0;font:normal 22px Georgia,serif}
+.layout{max-width:1100px;margin:auto;display:flex;min-height:calc(100vh - 105px)}
+.sidebar{width:235px;flex-shrink:0;padding:20px 14px;border-right:1px solid var(--line);background:#fbf7f0}
+.sidebar nav{display:grid;gap:7px;position:sticky;top:125px}
+.nav-btn{text-align:left;background:transparent;color:var(--ink);padding:12px;border-radius:10px}
+.nav-btn.active,.nav-btn:hover{background:#e5eef0;color:#294b5a}
+.content{flex:1;min-width:0;padding:22px}
+main{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+h2{font-size:25px;margin:0 0 15px}
+h3{font-size:19px;margin:0 0 12px}
+.card{background:white;padding:18px;border-radius:16px;margin:14px 0;box-shadow:0 2px 10px #383b430d}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#F5E9E8;border-radius:13px;padding:15px;min-width:0}
+.stat:nth-child(2){background:#E5EEF0}
+.stat:nth-child(3){background:#F2E4D9}
+.stat:nth-child(4){background:#E9E7DC}
+.stat strong{display:block;font-size:24px;margin-top:8px;overflow-wrap:anywhere}
+.small{color:var(--muted);font-size:13px;line-height:1.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.meal{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.meal:last-child{border-bottom:0}
+.meal-info{min-width:0}
+.meal-actions{display:flex;gap:6px;flex-wrap:wrap}
+.meal-actions button{padding:8px 10px;font-size:12px}
+.food-result{padding:12px 0;border-bottom:1px solid #eee}
+.food-result:last-child{border-bottom:0}
+.food-result p{margin:4px 0 9px;line-height:1.45}
+.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0 14px}
+.progress span{display:block;height:100%;width:0;background:var(--blue);border-radius:20px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#e5eef0;font-size:12px;color:#345}
+.section{display:none}
+.section.active{display:block}
+.notice{background:#f5e9e8;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+.empty{color:#777;padding:10px 0}
+footer{text-align:center;padding:25px;color:var(--blue);font-size:12px;letter-spacing:1px}
+.hidden{display:none!important}
+@media(max-width:760px){
+.layout{display:block}
+.sidebar{display:none;position:fixed;z-index:10;top:92px;bottom:0;left:0;width:min(280px,85vw);overflow:auto;box-shadow:5px 0 18px #0002}
+.sidebar.open{display:block}
+.sidebar nav{position:static}
+.content{padding:14px}
+header{padding:14px}
+.brand{font-size:23px}
+.grid-two{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <header>
+<div class="header-inner">
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+<div>
 <div class="brand">EVERWELL</div>
 <div class="tagline">Live well. Feel better.</div>
-<h2>Nourish</h2>
-<div class="small">Your everyday nutrition companion</div>
+<div class="app-title">Nourish</div>
+</div>
+</div>
 </header>
 
-<main>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<nav aria-label="Main menu">
+<button class="nav-btn active" data-section="overview">Overview</button>
+<button class="nav-btn" data-section="diary">Today's Food Diary</button>
+<button class="nav-btn" data-section="food">Food Search & Log</button>
+<button class="nav-btn" data-section="water">Hydration</button>
+<button class="nav-btn" data-section="weight">Weight & Progress</button>
+<button class="nav-btn" data-section="goals">Nutrition Goals</button>
+<button class="nav-btn" data-section="recipes">Recipes & Meal Planning</button>
+<button class="nav-btn" data-section="settings">Settings & Data</button>
+</nav>
+</aside>
+
+<div class="content"><main>
+<section class="section active" id="overview">
 <h2>Today's overview</h2>
 <div class="stats">
-<div class="stat">Calories logged<strong id="calories">0</strong></div>
-<div class="stat">Protein logged<strong id="protein">0 g</strong></div>
-<div class="stat">Water glasses<strong id="water">0 / 8</strong></div>
-<div class="stat">Meals logged<strong id="count">0</strong></div>
+<div class="stat">Calories logged<strong id="calories">0</strong><span class="small" id="calorieGoalText">Goal not set</span></div>
+<div class="stat">Protein logged<strong id="protein">0 g</strong><span class="small" id="proteinGoalText">Goal not set</span></div>
+<div class="stat">Water glasses<strong id="waterStat">0 / 8</strong></div>
+<div class="stat">Foods logged<strong id="count">0</strong></div>
 </div>
-
 <section class="card">
-<h2>Log a meal</h2>
-<div class="food-search">
-<label>Search the food database</label>
-<input id="foodSearch" placeholder="Example: scrambled eggs">
-<button type="button" onclick="searchFood()">Search foods</button>
-<div id="foodResults" style="margin-bottom: 16px;"></div>
-</div>
-
-<label>Food name</label>
-<input id="food" placeholder="Example: eggs and toast">
-<label>Calories (estimate)</label>
-<input id="foodCalories" type="number" min="0" placeholder="Example: 350">
-<label>Protein in grams</label>
-<input id="foodProtein" type="number" min="0" placeholder="Example: 18">
-<button onclick="addMeal()">Add meal</button>
-<p class="small">Enter nutrition values from a food label or verified database.</p>
+<h3>Daily nutrition progress</h3>
+<div id="overviewProgress" class="small">Set your nutrition goals to see daily progress.</div>
 </section>
-
 <section class="card">
-<h2>Today's food diary</h2>
-<div id="mealList">No meals logged yet.</div>
+<h3>Today's food diary</h3>
+<div id="overviewMeals" class="empty">No foods logged yet.</div>
+<button type="button" class="secondary" data-go="diary">Open full diary</button>
 </section>
-
 <section class="card">
-<h2>Hydration</h2>
-<p id="waterMessage">Let's track your water intake.</p>
+<h3>Hydration</h3>
+<p id="waterMessage" class="small">Let's track your water intake.</p>
 <div class="actions">
-<button onclick="changeWater(1)">+ Add glass</button>
-<button onclick="changeWater(-1)">− Remove glass</button>
+<button type="button" id="waterPlus">+ Add glass</button>
+<button type="button" class="secondary" id="waterMinus">− Remove glass</button>
+</div>
+</section>
+</section>
+
+<section class="section" id="diary">
+<h2>Today's Food Diary</h2>
+<p class="small" id="diaryDate"></p>
+<div class="stats">
+<div class="stat">Calories<strong id="diaryCalories">0</strong></div>
+<div class="stat">Protein<strong id="diaryProtein">0 g</strong></div>
+<div class="stat">Carbs<strong id="diaryCarbs">0 g</strong></div>
+<div class="stat">Fat<strong id="diaryFat">0 g</strong></div>
+</div>
+<div class="card"><div id="mealList" class="empty">No foods logged yet.</div></div>
+</section>
+
+<section class="section" id="food">
+<h2>Food Search & Log</h2>
+<section class="card">
+<h3>Search the food database</h3>
+<label for="foodSearch">Food to search</label>
+<input id="foodSearch" placeholder="Example: scrambled eggs">
+<button type="button" id="searchButton">Search foods</button>
+<div id="foodResults" style="margin-top:16px"></div>
+</section>
+<section class="card">
+<h3>Add food manually</h3>
+<label for="manualFoodName">Food name</label><input id="manualFoodName" placeholder="Example: homemade oatmeal">
+<div class="grid-two">
+<div><label for="manualCalories">Calories</label><input id="manualCalories" type="number" min="0" step="1" placeholder="250"></div>
+<div><label for="manualProtein">Protein (g)</label><input id="manualProtein" type="number" min="0" step="0.1" placeholder="8"></div>
+<div><label for="manualCarbs">Carbs (g)</label><input id="manualCarbs" type="number" min="0" step="0.1" placeholder="35"></div>
+<div><label for="manualFat">Fat (g)</label><input id="manualFat" type="number" min="0" step="0.1" placeholder="6"></div>
+</div>
+<label for="manualMealType">Meal</label>
+<select id="manualMealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
+<button type="button" id="manualAddButton">Add to today's diary</button>
+</section>
+</section>
+
+<section class="section" id="water">
+<h2>Hydration</h2>
+<div class="card">
+<h3>Today's water</h3>
+<div class="stat">Glasses recorded<strong id="waterLarge">0 / 8</strong></div>
+<p id="waterMessageFull" class="small"></p>
+<div class="actions"><button type="button" id="waterPlus2">+ Add glass</button><button type="button" class="secondary" id="waterMinus2">− Remove glass</button></div>
+<label for="waterGoal">Daily glass goal</label><input id="waterGoal" type="number" min="1" max="30" step="1">
+<button type="button" id="saveWaterGoal">Save water goal</button>
+<p class="small">A glass is a tracking unit you choose; your fluid needs can vary with activity, climate, and health.</p>
 </div>
 </section>
 
+<section class="section" id="weight">
+<h2>Weight & Progress</h2>
 <section class="card">
-<h2>Coming soon</h2>
-<p>Food photo recognition</p>
-<p>Vitamins and minerals</p>
-<p>Meal planning and recipes</p>
-<p>Grocery lists</p>
-<p>Weight and progress tracking</p>
+<h3>Personal profile</h3>
+<p class="small">These details are stored only in this browser on this device.</p>
+<div class="grid-two">
+<div><label for="age">Age</label><input id="age" type="number" min="18" max="120" placeholder="Age in years"></div>
+<div><label for="sex">Calculation setting</label><select id="sex"><option value="">Choose</option><option value="female">Female formula</option><option value="male">Male formula</option></select></div>
+<div><label for="height">Height (cm)</label><input id="height" type="number" min="100" max="250" placeholder="Height in cm"></div>
+<div><label for="activity">Activity level</label><select id="activity"><option value="1.2">Mostly sitting</option><option value="1.375">Light activity</option><option value="1.55">Moderate activity</option><option value="1.725">Very active</option><option value="1.9">Extremely active</option></select></div>
+</div>
+<button type="button" id="saveProfile">Save profile</button>
 </section>
-</main>
+<section class="card">
+<h3>Weight entries</h3>
+<div class="grid-two">
+<div><label for="currentWeight">Current weight (kg)</label><input id="currentWeight" type="number" min="20" max="500" step="0.1" placeholder="e.g. 72.5"></div>
+<div><label for="goalWeight">Goal weight (kg)</label><input id="goalWeight" type="number" min="20" max="500" step="0.1" placeholder="e.g. 68"></div>
+</div>
+<button type="button" id="saveWeight">Save today's weight</button>
+<div id="weightSummary" class="small" style="margin-top:12px"></div>
+<div id="weightHistory"></div>
+</section>
+</section>
+<section class="section" id="goals">
+<h2>Nutrition Goals</h2>
+<section class="card">
+<h3>Choose your goal</h3>
+<label for="goalType">Goal type</label>
+<select id="goalType"><option value="maintain">Maintain weight</option><option value="lose">Gradual weight loss</option><option value="gain">Gradual weight gain</option></select>
+<label for="calorieTarget">Daily calorie target</label><input id="calorieTarget" type="number" min="0" max="10000" placeholder="Calculated estimate or enter your own">
+<div class="grid-two">
+<div><label for="proteinTarget">Protein target (g)</label><input id="proteinTarget" type="number" min="0" max="1000" placeholder="e.g. 100"></div>
+<div><label for="carbsTarget">Carbohydrate target (g)</label><input id="carbsTarget" type="number" min="0" max="1500" placeholder="e.g. 200"></div>
+<div><label for="fatTarget">Fat target (g)</label><input id="fatTarget" type="number" min="0" max="1000" placeholder="e.g. 65"></div>
+</div>
+<button type="button" id="calculateNeeds">Estimate daily needs</button>
+<button type="button" id="saveGoals" class="secondary">Save goals</button>
+<div id="needsResult" class="small" style="margin-top:12px"></div>
+</section>
+<section class="card">
+<h3>Today's progress</h3>
+<div id="goalProgress" class="small">Add foods and set goals to see progress.</div>
+</section>
+<p class="notice">Nutrition estimates are informational, not medical advice. Calorie formulas are estimates, not prescriptions. Do not use weight-loss targets if pregnant, breastfeeding, under 18, recovering from an eating disorder, or managing a medical condition without guidance from a qualified clinician.</p>
+</section>
 
-<footer>
-EVERWELL · LIVE WELL. FEEL BETTER.
-</footer>
+<section class="section" id="recipes">
+<h2>Recipes & Meal Planning</h2>
+<section class="card">
+<h3>Saved recipes</h3>
+<p class="small">Save your own recipe ideas here. Nutrition can be added when you know the ingredient amounts.</p>
+<label for="recipeName">Recipe name</label><input id="recipeName" placeholder="Example: chicken rice bowls">
+<label for="recipeNotes">Ingredients or notes</label><input id="recipeNotes" placeholder="Add ingredients and preparation notes">
+<button type="button" id="saveRecipe">Save recipe</button>
+<div id="recipeList" style="margin-top:12px"></div>
+</section>
+<section class="card">
+<h3>Simple meal plan notes</h3>
+<label for="planDate">Plan date</label><input id="planDate" type="date">
+<label for="planNotes">Meals and grocery reminders</label><input id="planNotes" placeholder="Breakfast, lunch, dinner, snacks...">
+<button type="button" id="savePlan">Save plan note</button>
+<div id="planList" style="margin-top:12px"></div>
+</section>
+</section>
+
+<section class="section" id="settings">
+<h2>Settings & Data</h2>
+<section class="card">
+<h3>Your data</h3>
+<p class="small">This prototype saves information in this browser on this device. It does not create a secure account or sync across devices. Avoid entering information you do not want stored on this device.</p>
+<button type="button" id="exportData">Export my data</button>
+<label for="importFile">Import a previous Everwell backup</label><input id="importFile" type="file" accept="application/json">
+<button type="button" class="danger" id="clearToday">Clear today's food and water</button>
+</section>
+</section>
+</main></div>
+</div>
+<footer>EVERWELL · LIVE WELL. FEEL BETTER.</footer>
 
 <script>
-const today = new Date().toISOString().slice(0,10);
-let data = JSON.parse(localStorage.getItem("nourishData") || "{}");
+"use strict";
 
-if(data.date !== today) {
-data = {date:today, meals:[], water:0};
+const STORAGE_KEY = "nourishData";
+const PROFILE_KEY = "nourishProfile";
+const today = new Date().toLocaleDateString("en-CA");
+
+function readJSON(key, fallback) {
+try {
+const value = JSON.parse(localStorage.getItem(key) || "null");
+return value && typeof value === "object" ? value : fallback;
+} catch (error) {
+return fallback;
+}
 }
 
-function save() {
-localStorage.setItem("nourishData",JSON.stringify(data));
+let data = readJSON(STORAGE_KEY, {});
+if (!Array.isArray(data.meals)) data.meals = [];
+if (!Array.isArray(data.weights)) data.weights = [];
+if (!Array.isArray(data.recipes)) data.recipes = [];
+if (!Array.isArray(data.plans)) data.plans = [];
+if (data.date !== today) {
+data.date = today;
+data.meals = [];
+data.water = 0;
+}
+if (!Number.isFinite(Number(data.water))) data.water = 0;
+if (!Number.isFinite(Number(data.waterGoal))) data.waterGoal = 8;
+
+let profile = readJSON(PROFILE_KEY, {
+age:"", sex:"", height:"", activity:"1.2",
+currentWeight:"", goalWeight:"",
+goalType:"maintain", calorieTarget:"",
+proteinTarget:"", carbsTarget:"", fatTarget:""
+});
+
+function persist() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+} catch (error) {
+alert("Your browser could not save this change. Check available device storage.");
+}
+}
+function number(value) {
+const n = Number(value);
+return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+function totals() {
+return data.meals.reduce((sum, meal) => {
+sum.calories += number(meal.calories);
+sum.protein += number(meal.protein);
+sum.carbs += number(meal.carbs);
+sum.fat += number(meal.fat);
+return sum;
+}, {calories:0, protein:0, carbs:0, fat:0});
+}
+function format(value) {
+return Math.round(number(value) * 10) / 10;
+}
+function addFood(food) {
+data.meals.push({
+id: (Date.now().toString(36) + Math.random().toString(36).slice(2,7)),
+name: String(food.name || "Food"),
+calories: number(food.calories),
+protein: number(food.protein),
+carbs: number(food.carbs),
+fat: number(food.fat),
+mealType: food.mealType || "Snack",
+serving: food.serving || "Database serving",
+loggedAt: new Date().toISOString()
+});
+persist();
 render();
 }
-
-function addMeal() {
-const name = document.getElementById("foodName").value.trim();
-const caloriesField = document.getElementById("foodcalories");
-const proteinField = document.getElementById("foodprotein");
-
-const calories = Number(caloriesField.value);
-const protein = Number(proteinField.value);
-
-if (
-!name ||
-caloriesField.value === "" ||
-proteinField.value === "" ||
-calories < 0 ||
-protein < 0
-) {
-alert("Please enter a food name, calories and protein.");
-return;
+function saveProfileFromFields() {
+profile.age = document.getElementById("age").value;
+profile.sex = document.getElementById("sex").value;
+profile.height = document.getElementById("height").value;
+profile.activity = document.getElementById("activity").value;
+persist();
 }
-
-data.meals.push({ name, calories, protein });
-
-save();
+function showSection(sectionId) {
+document.querySelectorAll(".section").forEach(section => {
+section.classList.toggle("active", section.id === sectionId);
+});
+document.querySelectorAll(".nav-btn").forEach(button => {
+button.classList.toggle("active", button.dataset.section === sectionId);
+});
+document.getElementById("sidebar").classList.remove("open");
+window.scrollTo({top:0, behavior:"smooth"});
 }
+document.querySelectorAll(".nav-btn").forEach(button => {
+button.addEventListener("click", () => showSection(button.dataset.section));
+});
+document.querySelectorAll("[data-go]").forEach(button => {
+button.addEventListener("click", () => showSection(button.dataset.go));
+});
+document.getElementById("menuToggle").addEventListener("click", () => {
+document.getElementById("sidebar").classList.toggle("open");
+});
 
 function changeWater(amount) {
-data.water = Math.max(0,data.water + amount);
-save();
+data.water = Math.max(0, number(data.water) + amount);
+persist();
+render();
 }
+["waterPlus","waterPlus2"].forEach(id => document.getElementById(id).addEventListener("click", () => changeWater(1)));
+["waterMinus","waterMinus2"].forEach(id => document.getElementById(id).addEventListener("click", () => changeWater(-1)));
+document.getElementById("saveWaterGoal").addEventListener("click", () => {
+const value = Number(document.getElementById("waterGoal").value);
+if (!Number.isInteger(value) || value < 1 || value > 30) {
+alert("Please enter a water goal from 1 to 30 glasses.");
+return;
+}
+data.waterGoal = value;
+persist(); render();
+});
 
-function render() {
-const meals = data.meals || [];
-document.getElementById("calories").textContent =
-meals.reduce((sum,m)=>sum+m.calories,0);
-document.getElementById("protein").textContent =
-meals.reduce((sum,m)=>sum+m.protein,0)+" g";
-document.getElementById("count").textContent = meals.length;
-document.getElementById("water").textContent = data.water+" / 8";
-document.getElementById("waterMessage").textContent =
-data.water+" glasses recorded today.";
-
-const list = document.getElementById("mealList");
-list.innerHTML = "";
-
-if(!meals.length) {
-list.textContent = "No meals logged yet.";
-} else {
-meals.forEach((meal,index)=>{
-const item = document.createElement("div");
-item.className = "meal";
-const name = document.createElement("strong");
-name.textContent = meal.name;
+function makeProgress(label, current, target, unit) {
+const safeTarget = number(target);
+if (!safeTarget) return `<p>${label}: ${format(current)} ${unit} · Set a goal to track progress.</p>`;
+const percent = Math.min(100, Math.round((number(current) / safeTarget) * 100));
+return `<p>${label}: ${format(current)} / ${format(safeTarget)} ${unit} (${percent}%)</p><div class="progress"><span style="width:${percent}%"></span></div>`;
+}
+function renderMeals(targetId, limit) {
+const container = document.getElementById(targetId);
+const meals = limit ? data.meals.slice(-limit).reverse() : data.meals;
+container.replaceChildren();
+if (!meals.length) {
+container.textContent = "No foods logged yet.";
+container.className = "empty";
+return;
+}
+container.className = "";
+meals.forEach(meal => {
+const row = document.createElement("div");
+row.className = "meal";
+const info = document.createElement("div");
+info.className = "meal-info";
+const title = document.createElement("strong");
+title.textContent = meal.name;
 const details = document.createElement("div");
 details.className = "small";
-details.textContent =
-meal.calories+" calories · "+meal.protein+" g protein";
+details.textContent = `${meal.mealType || "Food"} · ${format(meal.calories)} kcal · P ${format(meal.protein)} g · C ${format(meal.carbs)} g · F ${format(meal.fat)} g`;
+info.append(title, details);
+const actions = document.createElement("div");
+actions.className = "meal-actions";
 const remove = document.createElement("button");
+remove.className = "danger";
+remove.type = "button";
 remove.textContent = "Remove";
-remove.style.marginTop = "8px";
-remove.onclick = ()=>{
-data.meals.splice(index,1);
-save();
-};
-item.append(name,details,remove);
-list.appendChild(item);
+remove.addEventListener("click", () => {
+data.meals = data.meals.filter(item => item.id !== meal.id);
+persist(); render();
+});
+actions.append(remove);
+row.append(info, actions);
+container.append(row);
 });
 }
+function render() {
+const t = totals();
+const calorieGoal = number(profile.calorieTarget);
+const proteinGoal = number(profile.proteinTarget);
+document.getElementById("calories").textContent = format(t.calories);
+document.getElementById("protein").textContent = format(t.protein) + " g";
+document.getElementById("count").textContent = data.meals.length;
+document.getElementById("waterStat").textContent = `${data.water} / ${data.waterGoal}`;
+document.getElementById("waterMessage").textContent = `${data.water} glasses recorded today.`;
+document.getElementById("waterMessageFull").textContent = `${data.water} glasses recorded today.`;
+document.getElementById("waterLarge").textContent = `${data.water} / ${data.waterGoal}`;
+document.getElementById("waterGoal").value = data.waterGoal;
+document.getElementById("calorieGoalText").textContent = calorieGoal ? `Goal: ${format(calorieGoal)} kcal` : "Goal not set";
+document.getElementById("proteinGoalText").textContent = proteinGoal ? `Goal: ${format(proteinGoal)} g` : "Goal not set";
+document.getElementById("diaryCalories").textContent = format(t.calories);
+document.getElementById("diaryProtein").textContent = format(t.protein) + " g";
+document.getElementById("diaryCarbs").textContent = format(t.carbs) + " g";
+document.getElementById("diaryFat").textContent = format(t.fat) + " g";
+document.getElementById("diaryDate").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+renderMeals("mealList");
+renderMeals("overviewMeals", 4);
+const progress = makeProgress("Calories", t.calories, profile.calorieTarget, "kcal") +
+makeProgress("Protein", t.protein, profile.proteinTarget, "g") +
+makeProgress("Carbohydrates", t.carbs, profile.carbsTarget, "g") +
+makeProgress("Fat", t.fat, profile.fatTarget, "g");
+document.getElementById("overviewProgress").innerHTML = progress;
+document.getElementById("goalProgress").innerHTML = progress;
+renderWeight();
+renderRecipes();
+renderPlans();
 }
 
-render();
-  async function searchFood() {
+function getNutrient(nutrients, names, unitHint) {
+const wanted = names.map(name => name.toLowerCase());
+const found = nutrients.find(item => {
+const label = String(item.nutrientName || item.nutrient?.name || "").toLowerCase();
+const unit = String(item.unitName || item.nutrient?.unitName || "").toLowerCase();
+return wanted.includes(label) && (!unitHint || unit.includes(unitHint));
+});
+return found ? number(found.value ?? found.amount) : 0;
+}
+function normalizeFood(food) {
+const nutrients = Array.isArray(food.foodNutrients) ? food.foodNutrients : [];
+const calories = getNutrient(nutrients, ["energy"], "kcal") ||
+getNutrient(nutrients, ["energy", "energy (atwater general factors)"]);
+return {
+name: food.description || food.lowercaseDescription || "Food",
+calories: Math.round(calories),
+protein: format(getNutrient(nutrients, ["protein"])),
+carbs: format(getNutrient(nutrients, ["carbohydrate, by difference","carbohydrate"])),
+fat: format(getNutrient(nutrients, ["total lipid (fat)","total fat"]))
+};
+}
+async function searchFood() {
 const query = document.getElementById("foodSearch").value.trim();
 const results = document.getElementById("foodResults");
-
 if (!query) {
 results.textContent = "Please enter a food name.";
 return;
 }
-
 results.textContent = "Searching foods...";
-
+const searchButton = document.getElementById("searchButton");
+searchButton.disabled = true;
 try {
 const response = await fetch("/api/food-search", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ query })
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({query})
 });
-
-const data = await response.json();
-
-if (!response.ok) throw new Error("Search unavailable.");
-
+const result = await response.json();
+if (!response.ok) throw new Error(result.error || "Search unavailable.");
+const foods = Array.isArray(result.foods) ? result.foods : [];
 results.replaceChildren();
-
-if (!data.foods || data.foods.length === 0) {
+if (!foods.length) {
 results.textContent = "No foods found. Try another search.";
 return;
 }
-
-data.foods.forEach(food => {
+foods.forEach(food => {
+const nutrition = normalizeFood(food);
 const item = document.createElement("div");
-const name = document.createElement("p");
+item.className = "food-result";
+const title = document.createElement("strong");
+title.textContent = nutrition.name;
 const details = document.createElement("p");
-
-const nutrients = food.foodNutrients || [];
-
-function getNutrient(name) {
-const nutrient = nutrients.find(n =>
-n.nutrientName?.toLowerCase() === name.toLowerCase()
-);
-return nutrient ? Math.round(nutrient.value * 10) / 10 : 0;
-}
-
-name.textContent = food.description;
-details.textContent =
-`Calories: ${getNutrient("Energy")} kcal | ` +
-`Protein: ${getNutrient("Protein")} g | ` +
-`Carbs: ${getNutrient("Carbohydrate, by difference")} g | ` +
-`Fat: ${getNutrient("Total lipid (fat)")} g`;
-
+details.className = "small";
+details.textContent = `${nutrition.calories} kcal · Protein ${nutrition.protein} g · Carbs ${nutrition.carbs} g · Fat ${nutrition.fat} g`;
+const mealLabel = document.createElement("label");
+mealLabel.textContent = "Add as";
+const mealSelect = document.createElement("select");
+["Breakfast","Lunch","Dinner","Snack"].forEach(type => {
+const option = document.createElement("option");
+option.value = type; option.textContent = type;
+mealSelect.append(option);
+});
 const selectButton = document.createElement("button");
-selectButton.textContent ="button";
-selectButton.textContent = "Select this food";
-
-selectButton.onclick = () => {
-document.getElementById("foodName").value = food.description;
-document.getElementById("foodcalories").value = getNutrient("Energy");
-document.getElementById("foodprotein").value = getNutrient("Protein");
-};
-
-
-item.append(name, details, selectButton);item.style.padding = "10px";
-item.style.borderBottom = "1px solid #ddd";
-results.appendChild(item);
+selectButton.type = "button";
+selectButton.textContent = "Select & add to today's diary";
+selectButton.addEventListener("click", () => {
+addFood({...nutrition, mealType:mealSelect.value, serving:"USDA database serving"});
+selectButton.textContent = "Added to today's diary ✓";
+selectButton.disabled = true;
+selectButton.classList.add("secondary");
+});
+item.append(title, details, mealLabel, mealSelect, selectButton);
+results.append(item);
+});
+} catch (error) {
+results.textContent = "Food search failed. Please try again. If it continues, check the USDA connection.";
+} finally {
+searchButton.disabled = false;
+}
+}
+document.getElementById("searchButton").addEventListener("click", searchFood);
+document.getElementById("foodSearch").addEventListener("keydown", event => {
+if (event.key === "Enter") searchFood();
 });
 
-} catch (error) {
-results.textContent = "Food search failed. Please try again.";
+document.getElementById("manualAddButton").addEventListener("click", () => {
+const name = document.getElementById("manualFoodName").value.trim();
+const fields = ["manualCalories","manualProtein","manualCarbs","manualFat"];
+if (!name || fields.some(id => document.getElementById(id).value === "")) {
+alert("Please enter a food name and all four nutrition values. Enter 0 if a value is unknown.");
+return;
 }
+const values = fields.map(id => Number(document.getElementById(id).value));
+if (values.some(value => !Number.isFinite(value) || value < 0)) {
+alert("Nutrition values must be zero or higher.");
+return;
 }
+addFood({
+name, calories:values[0], protein:values[1], carbs:values[2], fat:values[3],
+mealType:document.getElementById("manualMealType").value,
+serving:"Manually entered"
+});
+["manualFoodName",...fields].forEach(id => document.getElementById(id).value = "");
+showSection("diary");
+});
 
+function calculateNeeds() {
+saveProfileFromFields();
+const age = Number(profile.age);
+const height = Number(profile.height);
+const weight = Number(profile.currentWeight);
+const activity = Number(profile.activity);
+if (!age || !height || !weight || !profile.sex) {
+document.getElementById("needsResult").textContent = "Enter age, height, current weight, and a calculation setting in Weight & Progress first.";
+return;
+}
+// Mifflin-St Jeor estimate; informational only.
+const bmr = 10 * weight + 6.25 * height - 5 * age + (profile.sex === "male" ? 5 : -161);
+const maintenance = Math.round(bmr * (Number.isFinite(activity) ? activity : 1.2));
+const goalType = document.getElementById("goalType").value;
+let target = maintenance;
+if (goalType === "lose") target = maintenance - 300;
+if (goalType === "gain") target = maintenance + 200;
+target = Math.max(0, Math.round(target));
+document.getElementById("calorieTarget").value = target;
+document.getElementById("proteinTarget").value = Math.round(weight * 1.4);
+document.getElementById("carbsTarget").value = Math.round(target * 0.45 / 4);
+document.getElementById("fatTarget").value = Math.round(target * 0.30 / 9);
+document.getElementById("needsResult").textContent =
+`Estimated resting energy: ${Math.round(bmr)} kcal/day. Estimated maintenance: ${maintenance} kcal/day. Suggested starting estimate for the selected goal: ${target} kcal/day. These are rough estimates, not medical prescriptions.`;
+}
+document.getElementById("calculateNeeds").addEventListener("click", calculateNeeds);
+document.getElementById("saveGoals").addEventListener("click", () => {
+profile.goalType = document.getElementById("goalType").value;
+profile.calorieTarget = document.getElementById("calorieTarget").value;
+profile.proteinTarget = document.getElementById("proteinTarget").value;
+profile.carbsTarget = document.getElementById("carbsTarget").value;
+profile.fatTarget = document.getElementById("fatTarget").value;
+persist(); render();
+document.getElementById("needsResult").textContent = "Your nutrition goals have been saved on this device.";
+});
+
+function renderWeight() {
+const summary = document.getElementById("weightSummary");
+const history = document.getElementById("weightHistory");
+const current = Number(profile.currentWeight);
+const goal = Number(profile.goalWeight);
+summary.textContent = current && goal ? `Current: ${current} kg · Goal: ${goal} kg · Difference: ${format(Math.abs(current-goal))} kg` :
+"Add a current weight and goal weight to track progress.";
+history.replaceChildren();
+if (data.weights.length) {
+const heading = document.createElement("h3"); heading.textContent = "Weight history";
+history.append(heading);
+[...data.weights].reverse().forEach(entry => {
+const p = document.createElement("p"); p.className = "small";
+p.textContent = `${entry.date}: ${entry.weight} kg`;
+history.append(p);
+});
+}
+}
+document.getElementById("saveProfile").addEventListener("click", () => {
+saveProfileFromFields();
+document.getElementById("needsResult").textContent = "Profile saved.";
+render();
+});
+document.getElementById("saveWeight").addEventListener("click", () => {
+const current = Number(document.getElementById("currentWeight").value);
+const goal = Number(document.getElementById("goalWeight").value);
+if (!Number.isFinite(current) || current < 20 || current > 500) {
+alert("Enter a current weight between 20 and 500 kg.");
+return;
+}
+if (!Number.isFinite(goal) || goal < 20 || goal > 500) {
+alert("Enter a goal weight between 20 and 500 kg.");
+return;
+}
+profile.currentWeight = current;
+profile.goalWeight = goal;
+const existing = data.weights.findIndex(entry => entry.date === today);
+const entry = {date:today, weight:current};
+if (existing >= 0) data.weights[existing] = entry; else data.weights.push(entry);
+persist(); render();
+document.getElementById("weightSummary").textContent = "Today's weight and goal have been saved.";
+});
+
+function renderRecipes() {
+const container = document.getElementById("recipeList");
+container.replaceChildren();
+if (!data.recipes.length) { container.textContent = "No saved recipes yet."; return; }
+data.recipes.forEach((recipe,index) => {
+const p = document.createElement("p"); p.className = "small";
+p.textContent = `${recipe.name}: ${recipe.notes}`;
+const remove = document.createElement("button"); remove.type = "button"; remove.className = "danger"; remove.textContent = "Remove";
+remove.addEventListener("click", () => { data.recipes.splice(index,1); persist(); render(); });
+container.append(p,remove);
+});
+}
+document.getElementById("saveRecipe").addEventListener("click", () => {
+const name = document.getElementById("recipeName").value.trim();
+const notes = document.getElementById("recipeNotes").value.trim();
+if (!name) { alert("Enter a recipe name."); return; }
+data.recipes.push({name,notes});
+document.getElementById("recipeName").value = "";
+document.getElementById("recipeNotes").value = "";
+persist(); render();
+});
+function renderPlans() {
+const container = document.getElementById("planList");
+container.replaceChildren();
+if (!data.plans.length) { container.textContent = "No meal plan notes yet."; return; }
+data.plans.forEach((plan,index) => {
+const p = document.createElement("p"); p.className = "small";
+p.textContent = `${plan.date}: ${plan.notes}`;
+const remove = document.createElement("button"); remove.type = "button"; remove.className = "danger"; remove.textContent = "Remove";
+remove.addEventListener("click", () => { data.plans.splice(index,1); persist(); render(); });
+container.append(p,remove);
+});
+}
+document.getElementById("savePlan").addEventListener("click", () => {
+const date = document.getElementById("planDate").value;
+const notes = document.getElementById("planNotes").value.trim();
+if (!date || !notes) { alert("Choose a date and enter your meal plan note."); return; }
+data.plans.push({date,notes});
+document.getElementById("planNotes").value = "";
+persist(); render();
+});
+
+document.getElementById("exportData").addEventListener("click", () => {
+const backup = {data, profile};
+const blob = new Blob([JSON.stringify(backup,null,2)], {type:"application/json"});
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url; link.download = "everwell-nourish-backup.json";
+document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+});
+document.getElementById("importFile").addEventListener("change", async event => {
+const file = event.target.files && event.target.files[0];
+if (!file) return;
+try {
+const backup = JSON.parse(await file.text());
+if (!backup.data || !Array.isArray(backup.data.meals) || !backup.profile) throw new Error("Invalid backup");
+data = backup.data; profile = backup.profile;
+persist(); render();
+alert("Backup imported.");
+} catch (error) {
+alert("That file could not be imported as an Everwell backup.");
+}
+event.target.value = "";
+});
+document.getElementById("clearToday").addEventListener("click", () => {
+if (!confirm("Clear today's food diary and water count? This cannot be undone.")) return;
+data.meals = []; data.water = 0; persist(); render();
+});
+
+// Restore saved profile and goals into their fields.
+document.getElementById("age").value = profile.age || "";
+document.getElementById("sex").value = profile.sex || "";
+document.getElementById("height").value = profile.height || "";
+document.getElementById("activity").value = profile.activity || "1.2";
+document.getElementById("currentWeight").value = profile.currentWeight || "";
+document.getElementById("goalWeight").value = profile.goalWeight || "";
+document.getElementById("goalType").value = profile.goalType || "maintain";
+document.getElementById("calorieTarget").value = profile.calorieTarget || "";
+document.getElementById("proteinTarget").value = profile.proteinTarget || "";
+document.getElementById("carbsTarget").value = profile.carbsTarget || "";
+document.getElementById("fatTarget").value = profile.fatTarget || "";
+render();
 </script>
 </body>
 </html>
-
-

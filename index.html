@@ -200,9 +200,9 @@ return;
 }
 
 data.meals.push({name,calories,protein});
-document.getElementById("food").value = "";
-document.getElementById("foodCalories").value = "";
-document.getElementById("foodProtein").value = "";
+document.getElementById("food").value = food.description;
+document.getElementById("foodCalories").value = getNutrient("Energy");
+document.getElementById("foodProtein").value = getNutrient("Protein");
 save();
 }
 
